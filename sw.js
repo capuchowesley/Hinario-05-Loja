@@ -1,5 +1,5 @@
 /* Service worker: o site abre mesmo sem internet (depois da 1ª visita). */
-var VERSAO = 'piano5-v1';
+var VERSAO = 'piano5-v2';
 var BASE = [
   './', 'index.html', 'style.css', 'app.js', 'config.js', 'hinos.js', 'partituras.js',
   'manifest.webmanifest', 'img/teclas.svg', 'img/og.jpg',

@@ -43,7 +43,7 @@
     <h1>Hinário nº&nbsp;5<br><em>para Piano</em></h1>
     <p class="lead">Partituras para <strong>piano e teclado</strong> com melodia na mão direita, acompanhamento na esquerda, cifras e dedilhado numerado em cada nota.</p>
     <ul class="hero-points">
-      <li><span data-no-ar></span> hinos já disponíveis</li>
+      <li>Escolha qualquer um dos <span data-total></span> hinos</li>
       <li>Tudo em Dó maior</li>
       <li>Só R$&nbsp;<span data-preco-avulso></span> por hino</li>
     </ul>
@@ -108,29 +108,25 @@
 <!-- ============ CATÁLOGO ============ -->
 <section class="sec sec-dark" id="catalogo">
   <div class="wrap">
-    <p class="eyebrow center">Já disponíveis</p>
-    <h2 class="sec-title">Os hinos <em>que já saíram</em></h2>
-    <p class="sec-lead">Os hinos são liberados conforme os vídeos saem no canal. Toque na partitura para ampliar a prévia (1ª página); o PDF que você recebe traz o hino inteiro.</p>
+    <p class="eyebrow center">Prévias</p>
+    <h2 class="sec-title">Veja como é <em>a partitura</em></h2>
+    <p class="sec-lead">Estes são alguns hinos com prévia. Toque na partitura para ampliar a 1ª página; o PDF que você recebe traz o hino inteiro. Qualquer um dos <span data-total></span> hinos pode ser pedido na seção Comprar.</p>
 
-    <div class="progress reveal" aria-label="Progresso do hinário">
-      <div class="progress-top"><span><b data-no-ar></b> de <b data-total></b> hinos prontos</span><span id="progPct"></span></div>
-      <div class="bar"><i id="progBar"></i></div>
-    </div>
 
     <div class="filter">
       <label class="sr" for="filtro">Filtrar hinos disponíveis</label>
-      <input id="filtro" type="search" inputmode="search" autocomplete="off" placeholder="Filtrar por número, título ou compositor">
+      <input id="filtro" type="search" inputmode="search" autocomplete="off" placeholder="Filtrar as prévias por número, título ou compositor">
     </div>
 
     <div class="grid" id="grade" aria-live="polite"></div>
-    <p class="empty" id="semResultado" hidden>Nenhum hino disponível com esse filtro. Pode ser que ele ainda não tenha saído.</p>
+    <p class="empty" id="semResultado" hidden>Nenhuma prévia com esse filtro. Você ainda pode pedir qualquer hino pela busca na seção Comprar.</p>
 
     <div class="soon reveal">
-      <h3>Não achou o seu hino?</h3>
-      <p>Ele ainda está em produção. Cada partitura nova entra aqui assim que o vídeo é publicado no canal<span id="soonYt"></span>.</p>
+      <h3>Quer outro hino?</h3>
+      <p>Todos os <span data-total></span> hinos do Hinário nº 5 podem ser escolhidos. Procure pelo número ou pelo nome na seção Comprar.</p>
       <div class="cta-row center">
-        <a class="btn btn-ghost btn-sm" id="btnCanal" href="#" target="_blank" rel="noopener" hidden>Ir ao canal do YouTube</a>
-        <button class="btn btn-ghost btn-sm" id="btnPedirHino" type="button">Pedir um hino pelo WhatsApp</button>
+        <a class="btn btn-gold btn-sm" href="#comprar">Escolher meus hinos</a>
+        <a class="btn btn-ghost btn-sm" id="btnCanal" href="#" target="_blank" rel="noopener" hidden>Ver o canal no YouTube</a>
       </div>
     </div>
   </div>
@@ -154,7 +150,6 @@
           <li>Os <span data-total></span> hinos em PDF</li>
           <li>Pauta, cifras e dedilhado numerado</li>
           <li>Tudo em Dó maior, com adornos</li>
-          <li id="liProd"><span data-no-ar></span> de <span data-total></span> já prontos</li>
         </ul>
         <button class="btn btn-gold btn-block" id="btnCompleto"></button>
         <p class="plan-note" id="notaCompleto"></p>
@@ -218,8 +213,8 @@
       <p>Cada hino em PDF custa R$&nbsp;<span data-preco-avulso></span>, sem importar quantas páginas ele tenha.</p>
     </details>
     <details class="faq">
-      <summary>Todos os hinos já estão à venda?</summary>
-      <p>Ainda não. Os hinos são liberados conforme saem no canal do YouTube. A lista da seção “Os hinos que já saíram” cresce a cada lançamento.</p>
+      <summary>Posso escolher qualquer hino?</summary>
+      <p>Pode. Todos os <span data-total></span> hinos do Hinário nº 5 estão disponíveis avulsos, a R$&nbsp;<span data-preco-avulso></span> cada. Só o hinário completo ainda está em produção.</p>
     </details>
     <details class="faq">
       <summary>Vai ter o hinário completo?</summary>
@@ -250,6 +245,7 @@
   <img src="icons/icon-192.png" width="56" height="56" alt="">
   <p class="f-brand">DIGITAHINOS · PIANO DOS HINOS</p>
   <p>Partituras do Hinário nº 5 para piano e teclado</p>
+  <p class="f-small"><a id="ftCanal" href="#" target="_blank" rel="noopener" hidden>Canal no YouTube</a></p>
   <p class="f-small">Todos os direitos de arranjo reservados · Produzido no Brasil</p>
   <p class="f-small">Material independente de arranjos para piano; não é publicação oficial da congregação.</p>
 </footer>

@@ -1,6 +1,6 @@
-/* Hinos JÁ DISPONÍVEIS para venda. Um por linha; o site se monta sozinho a partir daqui.
-   Para lançar um hino novo, use ferramentas/adicionar_hino.py (ou acrescente uma linha igual às abaixo
-   e coloque a prévia em img/previas/hino-NNN.jpg). */
+/* Hinos COM PRÉVIA na vitrine (qualquer hino de 1 a 480 pode ser pedido, com ou sem prévia).
+   Para incluir uma prévia nova, use ferramentas/adicionar_hino.py (ou acrescente uma linha igual às abaixo
+   e coloque a imagem em img/previas/hino-NNN.jpg). */
 window.PARTITURAS = [
   {"n": 1, "autor": "Leila Naylor Morris", "tom": "Dó maior (-3 st)", "compasso": "4/4", "bpm": 56, "pags": 6},
   {"n": 2, "autor": "Samuel Sebastian Wesley", "tom": "Dó maior (-3 st)", "compasso": "4/4", "bpm": 60, "pags": 7},

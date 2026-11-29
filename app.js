@@ -9,19 +9,15 @@
   var cart = [];
   var porNumero = {};
   P.forEach(function (p) { porNumero[p.n] = p; });
-  var disponivel = function (n) { return !!porNumero[n]; };
+  var disponivel = function (n) { return n >= 1 && n <= C.totalHinos; };  // qualquer hino do hinário pode ser pedido
   var NOME = 'Hinário nº 5 para Piano';
 
   /* ---------- textos de preço e números ---------- */
   function txt(sel, v) { document.querySelectorAll(sel).forEach(function (e) { e.textContent = v; }); }
   txt('[data-total]', C.totalHinos);
-  txt('[data-no-ar]', P.length);
   txt('[data-preco-avulso]', brl(C.precoAvulso));
   $('pixChave').textContent = C.pix.chave;
   $('pixNome').textContent = C.pix.nome ? 'Favorecido: ' + C.pix.nome : '';
-  var pct = Math.max(0, Math.min(100, P.length / C.totalHinos * 100));
-  $('progBar').style.width = pct + '%';
-  $('progPct').textContent = (pct < 10 ? pct.toFixed(1).replace('.', ',') : Math.round(pct)) + '%';
 
   /* ---------- hinário completo (em produção ou à venda) ---------- */
   var comp = C.completo || {};
@@ -43,7 +39,6 @@
     if (aVenda) {
       rib.textContent = 'Melhor valor';
       btn.textContent = 'Quero o hinário completo';
-      $('liProd').hidden = true;
       nota.textContent = '';
       btn.addEventListener('click', function () {
         zap('Olá! Quero o *' + NOME + ' completo* (' + C.totalHinos + ' hinos) por R$ ' + brl(comp.preco) + '.\nPode me passar os dados para o pagamento via Pix?');
@@ -163,7 +158,6 @@
     } else {
       var q = norm(v);
       Object.keys(H).forEach(function (k) { if (norm(H[k]).indexOf(q) !== -1) itens.push(+k); });
-      itens.sort(function (a, b) { return (disponivel(b) - disponivel(a)) || (a - b); }); // disponíveis primeiro
     }
     return itens;
   }
@@ -223,12 +217,9 @@
     zap('Olá! Quero comprar ' + cart.length + ' hino(s) do ' + NOME + ':\n\n' + linhas +
       '\n\nTotal: R$ ' + brl(cart.length * C.precoAvulso) + '\nPode me passar os dados para o pagamento via Pix?');
   });
-  $('btnPedirHino').addEventListener('click', function () {
-    zap('Olá! Estou procurando um hino do ' + NOME + ' que ainda não está no site. Quando ele sair, me avisa?');
-  });
   if (C.youtube) {
     var yt = $('btnCanal'); yt.href = C.youtube; yt.hidden = false;
-    $('soonYt').textContent = ' (confira os vídeos novos)';
+    var ft = $('ftCanal'); ft.href = C.youtube; ft.hidden = false;
   }
   $('btnCopiar').addEventListener('click', function () {
     var t = C.pix.chave;

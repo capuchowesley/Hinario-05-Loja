@@ -6,21 +6,20 @@ Cada hino custa **R$ 2,00**. Pedido e pagamento seguem o mesmo fluxo: WhatsApp +
 ## 1. Seus dados (arquivo `config.js`)
 - `whatsapp`, `pix.chave` e `pix.nome` (já vieram do site anterior; confira).
 - `precoAvulso`: 2 (valor de cada hino).
-- `youtube`: cole o link do canal para aparecerem os botões do canal (vazio = escondido).
+- `youtube`: já está com o link do canal (https://youtube.com/@digitahinospiano); deixe `""` para esconder os botões.
 
-## 2. Lançar um hino novo (a cada vídeo que sair)
-Só os hinos listados em `partituras.js` ficam à venda. Os demais aparecem na busca como "em breve".
+## 2. Hinos e prévias
+**Qualquer hino de 1 a 480 pode ser pedido**, a R$ 2,00 cada. Só o hinário completo ainda não está à venda.
+Os hinos que aparecem como cards com imagem (vitrine de prévias) são os listados em `partituras.js`.
 
-**Jeito fácil** (no computador, com Python, poppler e Pillow):
+Para incluir uma prévia nova na vitrine (no computador, com Python, poppler e Pillow):
 ```
 python3 ferramentas/adicionar_hino.py "Hino_005.pdf" --autor "Compositor" --tom "Dó maior (-3 st)" --compasso 4/4 --bpm 60
 ```
-Ele gera a prévia (1ª página) em `img/previas/hino-005.jpg` e acrescenta a linha em `partituras.js`.
-Depois é só enviar a pasta atualizada para o GitHub.
+Ele gera `img/previas/hino-005.jpg` (1ª página) e acrescenta a linha em `partituras.js`. Depois envie a pasta atualizada ao GitHub.
+Também dá para fazer à mão: imagem em `img/previas/hino-NNN.jpg` + uma linha igual às existentes em `partituras.js`.
 
-**Jeito manual:** coloque a imagem da 1ª página em `img/previas/hino-NNN.jpg` e acrescente uma linha igual às que já existem em `partituras.js`.
-
-Os PDFs **não** ficam no site: eles são enviados ao cliente pelo WhatsApp depois do Pix.
+Os PDFs **não** ficam no site: são enviados ao cliente pelo WhatsApp depois do Pix.
 
 ## 3. Hinário completo (já preparado)
 No `config.js`, bloco `completo`:
@@ -40,5 +39,5 @@ e cole o SHA-256 em `.well-known/assetlinks.json`. Esse arquivo precisa estar na
 
 ## 6. Atualizar
 Troque os arquivos no repositório. Se mudar imagens ou estilos, aumente `VERSAO` em `sw.js`
-(ex.: `piano5-v2`) para o celular baixar a versão nova. Mudanças em `config.js`, `hinos.js`, `partituras.js`
+(ex.: `piano5-v3`) para o celular baixar a versão nova. Mudanças em `config.js`, `hinos.js`, `partituras.js`
 e `app.js` aparecem sem precisar mexer em `VERSAO`.

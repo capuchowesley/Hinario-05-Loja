@@ -27,8 +27,8 @@ window.CONFIG = {
     preco: null
   },
 
-  // Link do canal do YouTube (deixe "" para esconder os botões do canal)
-  youtube: "",
+  // Canal do YouTube (deixe "" para esconder os botões do canal)
+  youtube: "https://youtube.com/@digitahinospiano",
 
   marca: "DigitaHinos · Piano dos Hinos"
 };

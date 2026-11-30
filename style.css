@@ -205,3 +205,12 @@ body{background-image:radial-gradient(60% 520px at 75% 260px,rgba(201,162,84,.13
 .results li.indisp b{color:var(--gold-d)}
 .results li .tag-soon{float:right;font-size:.68rem;letter-spacing:.1em;text-transform:uppercase;color:var(--gold-d);border:1px solid var(--gold-d);border-radius:999px;padding:1px 8px}
 .fab small{opacity:.8;font-weight:600;margin-left:4px}
+
+/* prévias do hinário completo */
+.peek{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:14px 0 4px}
+.peek-i{background:none;border:1px solid var(--line);border-radius:10px;padding:0;overflow:hidden;cursor:zoom-in;color:var(--muted);font:inherit;font-size:.68rem;text-align:center;transition:border-color .2s}
+.peek-i:hover{border-color:var(--gold)}
+.peek-i img{display:block;width:100%;aspect-ratio:3/4;object-fit:cover;object-position:top;background:#f3e6c8}
+.peek-i span{display:block;padding:5px 4px;line-height:1.2}
+@media(max-width:380px){.peek{grid-template-columns:repeat(2,1fr)}}
+.lightbox img{max-height:84vh}

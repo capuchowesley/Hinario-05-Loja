@@ -16,6 +16,7 @@
   function txt(sel, v) { document.querySelectorAll(sel).forEach(function (e) { e.textContent = v; }); }
   txt('[data-total]', C.totalHinos);
   txt('[data-preco-avulso]', brl(C.precoAvulso));
+  if (C.completo && typeof C.completo.preco === 'number') txt('[data-preco-completo]', brl(C.completo.preco));
   $('pixChave').textContent = C.pix.chave;
   $('pixNome').textContent = C.pix.nome ? 'Favorecido: ' + C.pix.nome : '';
 
@@ -30,7 +31,7 @@
       box.firstChild.nextSibling.nextSibling.textContent = brl(comp.preco);
       var cheio = C.totalHinos * C.precoAvulso;
       eco.textContent = cheio > comp.preco
-        ? 'Sai a R$ ' + brl(comp.preco / C.totalHinos) + ' por hino · economia de R$ ' + brl(cheio - comp.preco) + ' frente aos avulsos'
+        ? 'Sai a R$ ' + brl(comp.preco / C.totalHinos) + ' por hino · compensa a partir de ' + Math.ceil(comp.preco / C.precoAvulso) + ' hinos avulsos · economia de R$ ' + brl(cheio - comp.preco)
         : '';
     } else {
       box.className = 'price soon-price'; box.textContent = 'Valor em breve';
@@ -38,10 +39,11 @@
     }
     if (aVenda) {
       rib.textContent = 'Melhor valor';
+      $('heroCompleto').hidden = false;
       btn.textContent = 'Quero o hinário completo';
       nota.textContent = '';
       btn.addEventListener('click', function () {
-        zap('Olá! Quero o *' + NOME + ' completo* (' + C.totalHinos + ' hinos) por R$ ' + brl(comp.preco) + '.\nPode me passar os dados para o pagamento via Pix?');
+        zap('Olá! Quero o *' + NOME + ' completo* (' + C.totalHinos + ' hinos em um único PDF) por R$ ' + brl(comp.preco) + '.\nPode me passar os dados para o pagamento via Pix?');
       });
     } else {
       rib.textContent = 'Em produção';
@@ -52,6 +54,8 @@
       });
     }
   })();
+
+  if (comp.paginas) $('liPaginas').textContent = ' (' + comp.paginas.toLocaleString('pt-BR') + ' páginas)';
 
   /* ---------- toast ---------- */
   var tt;
@@ -67,6 +71,15 @@
     lb.hidden = false; document.body.style.overflow = 'hidden'; $('lbClose').focus();
   }
   function fecharLb() { lb.hidden = true; document.body.style.overflow = ''; }
+  var peek = $('peek');
+  (comp.previas || []).forEach(function (v) {
+    var b = document.createElement('button'); b.type = 'button'; b.className = 'peek-i';
+    b.innerHTML = '<img loading="lazy" alt=""><span></span>';
+    b.querySelector('img').src = v.img; b.querySelector('img').alt = 'Hinário completo: ' + v.legenda;
+    b.querySelector('span').textContent = v.legenda;
+    b.addEventListener('click', function () { abrirLb(v.img, 'Hinário completo · ' + v.legenda); });
+    peek.appendChild(b); peek.hidden = false;
+  });
   $('lbClose').addEventListener('click', fecharLb);
   lb.addEventListener('click', function (e) { if (e.target === lb) fecharLb(); });
   document.addEventListener('keydown', function (e) { if (e.key === 'Escape') fecharLb(); });

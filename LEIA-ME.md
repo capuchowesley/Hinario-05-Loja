@@ -9,7 +9,7 @@ Cada hino custa **R$ 2,00**. Pedido e pagamento seguem o mesmo fluxo: WhatsApp +
 - `youtube`: já está com o link do canal (https://youtube.com/@digitahinospiano); deixe `""` para esconder os botões.
 
 ## 2. Hinos e prévias
-**Qualquer hino de 1 a 480 pode ser pedido**, a R$ 2,00 cada. Só o hinário completo ainda não está à venda.
+**Qualquer hino de 1 a 480 pode ser pedido**, a R$ 2,00 cada. O hinário completo (um único PDF) também está à venda.
 Os hinos que aparecem como cards com imagem (vitrine de prévias) são os listados em `partituras.js`.
 
 Para incluir uma prévia nova na vitrine (no computador, com Python, poppler e Pillow):
@@ -21,12 +21,13 @@ Também dá para fazer à mão: imagem em `img/previas/hino-NNN.jpg` + uma linha
 
 Os PDFs **não** ficam no site: são enviados ao cliente pelo WhatsApp depois do Pix.
 
-## 3. Hinário completo (já preparado)
-No `config.js`, bloco `completo`:
-- Hoje: `pronto: false` e `preco: null` → o card mostra **"Em produção"**, **"Valor em breve"** e o botão "Avise-me no lançamento" (abre o WhatsApp).
-- Quando terminar: ponha o valor em `preco` (ex.: `99.9`) e troque `pronto` para `true`.
-  O card vira **"Melhor valor"**, mostra o preço, a economia frente aos avulsos e o botão "Quero o hinário completo".
-- Se quiser divulgar o valor antes de vender, ponha só o `preco` e deixe `pronto: false`.
+## 3. Hinário completo (já à venda)
+No `config.js`, bloco `completo`: `pronto: true` e `preco: 29.9` (R$ 29,90).
+- Para mudar o valor, troque só o número em `preco`; a economia e o "compensa a partir de X hinos" se recalculam sozinhos.
+- `paginas` e `previas` controlam o texto de páginas e as 4 imagens do card (capa, guia, índice e um hino), em `img/completo/`.
+- Para tirar o completo do ar temporariamente, use `pronto: false` (volta a "Avise-me no lançamento").
+- Se trocar o PDF (mais hinos, correções), atualize `paginas` e, se quiser, as imagens de prévia.
+- O PDF do completo **não** fica no site: é enviado pelo WhatsApp depois do Pix.
 
 ## 4. Publicar de graça no GitHub Pages
 1. Crie um repositório e envie **todos** os arquivos desta pasta (inclusive `.nojekyll` e `.well-known`).
@@ -39,5 +40,5 @@ e cole o SHA-256 em `.well-known/assetlinks.json`. Esse arquivo precisa estar na
 
 ## 6. Atualizar
 Troque os arquivos no repositório. Se mudar imagens ou estilos, aumente `VERSAO` em `sw.js`
-(ex.: `piano5-v3`) para o celular baixar a versão nova. Mudanças em `config.js`, `hinos.js`, `partituras.js`
+(ex.: `piano5-v4`) para o celular baixar a versão nova. Mudanças em `config.js`, `hinos.js`, `partituras.js`
 e `app.js` aparecem sem precisar mexer em `VERSAO`.

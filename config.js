@@ -23,8 +23,15 @@ window.CONFIG = {
      O botão passa de "Avise-me no lançamento" para "Quero o hinário completo"
      e a economia frente aos avulsos é calculada sozinha. */
   completo: {
-    pronto: false,
-    preco: null
+    pronto: true,
+    preco: 29.9,        // valor do hinário completo, em reais
+    paginas: 1213,      // páginas do PDF (A4 em retrato)
+    previas: [          // imagens mostradas no card do hinário completo
+      { img: "img/completo/capa.jpg",   legenda: "Capa" },
+      { img: "img/completo/guia.jpg",   legenda: "Guia do pianista" },
+      { img: "img/completo/indice.jpg", legenda: "Índice dos 480 hinos" },
+      { img: "img/completo/hino.jpg",   legenda: "Exemplo: hino 001" }
+    ]
   },
 
   // Canal do YouTube (deixe "" para esconder os botões do canal)

@@ -51,9 +51,9 @@ def gravar(lista):
     lista.sort(key=lambda x: x["n"])
     linhas = ",\n".join("  " + json.dumps(x, ensure_ascii=False) for x in lista)
     open(ARQ, "w", encoding="utf-8").write(
-        "/* Hinos JÁ DISPONÍVEIS para venda. Um por linha; o site se monta sozinho a partir daqui.\n"
-        "   Para lançar um hino novo, use ferramentas/adicionar_hino.py (ou acrescente uma linha igual às abaixo\n"
-        "   e coloque a prévia em img/previas/hino-NNN.jpg). */\n"
+        "/* Hinos COM PRÉVIA na vitrine (qualquer hino de 1 a 480 pode ser pedido, com ou sem prévia).\n"
+        "   Para incluir uma prévia nova, use ferramentas/adicionar_hino.py (ou acrescente uma linha igual às abaixo\n"
+        "   e coloque a imagem em img/previas/hino-NNN.jpg). */\n"
         "window.PARTITURAS = [\n" + linhas + "\n];\n")
 
 

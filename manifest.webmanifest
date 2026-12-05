@@ -1,7 +1,7 @@
 {
-  "name": "Hinário nº 5 para Piano · DigitaHinos",
-  "short_name": "Piano Hinário 5",
-  "description": "Partituras do Hinário nº 5 para piano e teclado: pauta, cifras e dedilhado. Compre cada hino por R$ 2,00.",
+  "name": "Hinário nº 5 · DigitaHinos",
+  "short_name": "Hinário 5",
+  "description": "Hinário nº 5 em PDF para 14 instrumentos: hinos avulsos, hinário completo e packs.",
   "id": "./",
   "start_url": "./?utm_source=twa",
   "scope": "./",

@@ -1,8 +1,8 @@
 /* Service worker: o site abre mesmo sem internet (depois da 1ª visita). */
-var VERSAO = 'piano5-v3';
+var VERSAO = 'loja-v1';
 var BASE = [
-  './', 'index.html', 'style.css', 'app.js', 'config.js', 'hinos.js', 'partituras.js',
-  'manifest.webmanifest', 'img/teclas.svg', 'img/og.jpg',
+  './', 'index.html', 'style.css', 'app.js', 'config.js', 'hinos.js', 'partituras.js', 'produtos.js',
+  'manifest.webmanifest', 'img/og.jpg',
   'icons/icon-192.png', 'icons/icon-512.png', 'icons/maskable-512.png', 'icons/favicon-32.png'
 ];
 
@@ -23,7 +23,7 @@ self.addEventListener('fetch', function (e) {
   if (url.origin !== location.origin) return;           // fontes/links externos: rede normal
 
   // config/preços: rede primeiro, para atualizações aparecerem logo
-  var rede1 = /\/(config|hinos|partituras|app)\.js$|index\.html$|\/$/.test(url.pathname);
+  var rede1 = /\/(config|hinos|partituras|produtos|app)\.js$|index\.html$|\/$/.test(url.pathname);
   if (rede1) {
     e.respondWith(fetch(req).then(function (r) {
       var cp = r.clone(); caches.open(VERSAO).then(function (c) { c.put(req, cp); }); return r;

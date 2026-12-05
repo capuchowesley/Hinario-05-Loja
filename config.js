@@ -9,33 +9,19 @@ window.CONFIG = {
   // Chave Pix mostrada ao cliente (CPF, e-mail, celular ou chave aleatória)
   pix: { chave: "meuidwp@duck.com", nome: "" },
 
-  // Preço de cada hino (PDF), em reais
-  precoAvulso: 2,
+  // Preços de cada versão ficam em produtos.js (avulso = por hino, completo = hinário inteiro)
 
-  // Quantos hinos tem o hinário completo
+  // Quantos hinos tem cada hinário
   totalHinos: 480,
 
-  /* ---------- HINÁRIO COMPLETO (já preparado) ----------
-     Enquanto estiver em produção, deixe  pronto: false.
-     Quando terminar:
-       1) coloque o valor em  preco  (ex.: 99.9)
-       2) troque  pronto  para  true
-     O botão passa de "Avise-me no lançamento" para "Quero o hinário completo"
-     e a economia frente aos avulsos é calculada sozinha. */
-  completo: {
-    pronto: true,
-    preco: 29.9,        // valor do hinário completo, em reais
-    paginas: 1213,      // páginas do PDF (A4 em retrato)
-    previas: [          // imagens mostradas no card do hinário completo
-      { img: "img/completo/capa.jpg",   legenda: "Capa" },
-      { img: "img/completo/guia.jpg",   legenda: "Guia do pianista" },
-      { img: "img/completo/indice.jpg", legenda: "Índice dos 480 hinos" },
-      { img: "img/completo/hino.jpg",   legenda: "Exemplo: hino 001" }
-    ]
-  },
+  // PACKS de hinários completos: ao escolher N ou mais completos, o desconto vale sobre a soma deles
+  packs: [
+    { qtd: 3, desconto: 0.15 },   // 3 hinários: 15% de desconto
+    { qtd: 5, desconto: 0.25 }    // 5 ou mais: 25% de desconto
+  ],
 
   // Canal do YouTube (deixe "" para esconder os botões do canal)
   youtube: "https://youtube.com/@digitahinospiano",
 
-  marca: "DigitaHinos · Piano dos Hinos"
+  marca: "DigitaHinos · Hinário nº 5"
 };
